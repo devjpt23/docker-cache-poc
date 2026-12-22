@@ -1,0 +1,24 @@
+name: Docker Cache POC
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test-postgres:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check existing Docker images
+        run: docker images
+
+      - name: Pull PostgreSQL image
+        run: time docker pull postgres:18-alpine
+
+      - name: Verify PostgreSQL image
+        run: docker images
+
+      - name: Test PostgreSQL
+        run: docker run --rm --pull=never postgres:18-alpine postgres --version
